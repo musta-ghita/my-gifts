@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>غيثة 💗</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffb6d9,#ffd6e8,#fff0f6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.container{
+  background:#fff;
+  padding:30px 24px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(255,92,138,.25);
+  text-align:center;
+  width:92%;
+  max-width:460px;
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+  color:#ff4f87;
+  font-size:24px;
+  margin-bottom:18px;
+}
+
+.question{
+  font-size:18px;
+  color:#444;
+  margin-bottom:22px;
+  line-height:1.7;
+}
+
+button{
+  border:none;
+  padding:12px 22px;
+  border-radius:28px;
+  font-size:15px;
+  cursor:pointer;
+  margin:6px;
+  transition:.25s;
+}
+
+#yes{background:#ff4f87;color:#fff;}
+#no{background:#eee;}
+
+button:hover{transform:scale(1.05);}
+
+.response{
+  display:none;
+  margin-top:18px;
+  font-size:16px;
+  color:#ff4f87;
+  line-height:1.8;
+}
+
+#next{
+  display:none;
+  margin-top:14px;
+  background:#ff4f87;
+  color:#fff;
+}
+
+/* قلوب النهاية */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 4s linear forwards;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(1)}
+  100%{transform:translateY(-600px) scale(1.7);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>أسئلة مصطفى لغيثة 💗</h1>
+
+  <div class="question" id="question"></div>
+
+  <div id="buttons">
+    <button id="yes">نعم 💗</button>
+    <button id="no">لا 🙂</button>
+  </div>
+
+  <div class="response" id="response"></div>
+  <button id="next">اكمل 💋</button>
+</div>
+
+<script>
+const data = [
+["تتوقعي روحك مغتنجحيش فحياتك؟","ربي يسهلك ان شاءلله ويعطيك على حساب قلبك نشوفك فلعلالي ديما 💗"],
+["شي نهار تخلى عليك حد عزيز بزاف؟ 💔","انا نعوضك على كلشي ونحاول نفهمك ونحبك صح ونهتم بيك صح 💗"],
+["متافقة مع فكرة انو اللي يكون معصب هدرتو تكون من القلب؟","انا كنظن اه حيت كيكون مخبي ومكي يتحكمش فراسو 🤎"],
+["عندك شي غنية تفكرك بيا؟","كاين احبيبة شوفي تشوفي... قوليها لي 💗"],
+["واش كتخبي عليا شي حاجة؟","بغيتلك لباسر الا كنتي مخبية 🙂🔪"],
+["مزلتي ثايقة فيا كيما لول؟","اذن صح مثايقاش مش زكارة فيا برك 🙂💔"],
+["كتظني كل واحد يقدر مشاعر لاخر؟","انا جوابي لا... بصح حاجة وحدة طالبها 💗"],
+["كتفكري فيا مع الغنية الحزينة؟","انا اه كنفكر وشحال صعيب بلا بيك 💗"],
+["نكملو الاسئلة؟","نكملو 💗"],
+["تخيلتي تجرحي حد عزيز؟","فهمتي غيثة... كي شاد بيضة سخونة تحرق 💗"],
+["عجبك سؤال 10؟","هاذي هي الحقيقة برك 💗"],
+["واش نتفاهمو جسديا كي نكبرو؟","متخافيش انتفاهمو 🙂💗"],
+["البوسان يحل المشاكل؟","تانكبروا ونشبعك بيه 🙂💗"],
+["لو نجيك قريب؟","🙂💗"],
+["تخيلتي حاجة معايا؟","بلا كذوب نحكوا صراحة 💗"],
+["اول مرة حكينا 🔞؟","🙂💗"],
+["حاسة بالامان معايا؟","قولي وش كاين وانا نصبر راسي 💗"],
+["فخورة بيا؟","No comment 🙂💔"],
+["كتزيدي جمال كي تعصبي؟","يزيدوك جمال على الجمال 💗"],
+["تقبلي اعتذاري؟","كنحبك بزاف 💗"],
+["تحبي تعيشي الوقت من جديد؟","نكرتي اللحظات الزوينين؟ 💔"],
+["مازالو الفراشات؟","نردلك بيبي يتحرك 🙂💗"],
+["مزلت ندير كي قبل؟","حبة حبة تجي 💗"],
+["موجدة للزوين والخايب؟","مالناش غير بعض 💗🫂"],
+["فكرتي فسنين جاية؟","قولي لي كاين وانا نسمع 💗"]
+];
+
+let i = 0;
+
+const q = document.getElementById("question");
+const res = document.getElementById("response");
+const next = document.getElementById("next");
+const buttons = document.getElementById("buttons");
+
+function showQuestion(){
+  if(i < data.length){
+    q.textContent = data[i][0];
+    res.style.display="none";
+    next.style.display="none";
+    buttons.style.display="block";
+  }else{
+    q.textContent="النهاية 💗🫂";
+    buttons.style.display="none";
+    hearts();
+  }
+}
+
+yes.onclick=()=>{ i++; showQuestion(); };
+
+no.onclick=()=>{
+  res.textContent=data[i][1];
+  res.style.display="block";
+  next.style.display="inline-block";
+  buttons.style.display="none";
+};
+
+next.onclick=()=>{ i++; showQuestion(); };
+
+function hearts(){
+  for(let i=0;i<50;i++){
+    setTimeout(()=>{
+      const h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="💗";
+      h.style.left=Math.random()*100+"vw";
+      h.style.bottom="-20px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+    },i*120);
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
